@@ -3,10 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galería</title>
-  <link rel="stylesheet" href="sub_styles.css">
+  <link rel="icon" href="img/favicon.PNG" type="img/icon">
+  <link rel="stylesheet" href="https://unpkg.com/98.css" />
+  <title>Mi Galería :0</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="galeria.css">
 </head>
-<body>
 
+<body>
+  <div class="layout-container">
+    <div class="site-wrapper">
+      <header class="retro-box header">
+        <h1>MI  GALERIA!!!</h1>
+      </header>
+
+      <p class="volver"><a href="index.html">&lt; Volver al inicio</a></p>
+
+      <main class="retro-box widget">
+        <h3>★ DIBUJOS</h3>
+        <div class="main-content galeria-scroll">
+          <div id="galeria" class="galeria-grid"></div>
+        </div>
+      </main>
+
+      <footer class="retro-box footer">
+        <p>Optimizado para 800x600 - © 2026</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Ventana que se abre al hacer click en un dibujo -->
+  <dialog id="visor" class="retro-box widget visor">
+    <h3 id="visorTitulo"></h3>
+    <div id="visorImagen"></div>
+    <span id="visorFecha" class="post-date"></span>
+    <hr>
+    <p id="visorDescripcion" class="post-body"></p>
+    <button class="retro-btn" onclick="cerrarDibujo()">[ CERRAR ]</button>
+  </dialog>
+
+<!-- La lista de dibujos está en dibujos.js -->
+<script src="dibujos.js"></script>
+<script>
+
+  const galeria = document.getElementById('galeria');
+  const visor = document.getElementById('visor');
+
+  // Crea la imagen con su marco (se usa en la galería y en el visor)
+  function crearMarco(dibujo) {
+    const marco = document.createElement('span');
+    marco.className = 'marco';
+
+    if (dibujo.imagen) {
+      const img = document.createElement('img');
+      img.src = dibujo.imagen;
+      img.alt = dibujo.titulo;
+      img.className = 'marco-dibujo';
+      marco.appendChild(img);
+    } else {
+      const vacio = document.createElement('span');
+      vacio.className = 'marco-dibujo marco-vacio';
+      vacio.textContent = '[ tu dibujo aquí ]';
+      marco.appendChild(vacio);
+    }
+
+    const rutaMarco = dibujo.marco ?? MARCO_GENERAL;
+    if (rutaMarco) {
+      const encima = document.createElement('img');
+      encima.src = rutaMarco;
+      encima.alt = '';
+      encima.className = 'marco-encima';
+      marco.classList.add('con-marco');
+      marco.appendChild(encima);
+    }
+
+    return marco;
+  }
+
+  function abrirDibujo(dibujo) {
+    document.getElementById('visorTitulo').textContent = dibujo.titulo;
+    document.getElementById('visorFecha').textContent = dibujo.fecha ? '[ ' + dibujo.fecha + ' ]' : '';
+    document.getElementById('visorDescripcion').textContent = dibujo.descripcion;
+    document.getElementById('visorImagen').replaceChildren(crearMarco(dibujo));
+    visor.showModal();
+  }
+
+  function cerrarDibujo() {
+    visor.close();
+  }
+
+  // Click fuera de la ventana también la cierra
+  visor.addEventListener('click', e => {
+    const r = visor.getBoundingClientRect();
+    const fuera = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (e.target === visor && fuera) cerrarDibujo();
+  });
+
+  // Los últimos de la lista aparecen primero
+  [...DIBUJOS].reverse().forEach(dibujo => {
+    const tarjeta = document.createElement('button');
+    tarjeta.className = 'dibujo-card';
+
+    const titulo = document.createElement('span');
+    titulo.textContent = dibujo.titulo;
+
+    tarjeta.append(crearMarco(dibujo), titulo);
+    tarjeta.addEventListener('click', () => abrirDibujo(dibujo));
+    galeria.appendChild(tarjeta);
+  });
+
+</script>
 </body>
 </html>

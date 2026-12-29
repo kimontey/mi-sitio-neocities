@@ -1,0 +1,125 @@
+/* Estilos solo de la galería (lo demás viene de styles.css) */
+
+:root {
+  --marco-grosor: 10%; /* espacio entre el borde del marco y el dibujo */
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 80px; 
+}
+
+.hdecor-img {
+  max-height: 64px; 
+  width: auto;
+}
+.volver {
+  margin: 0 0 10px 0;
+}
+
+.galeria-scroll {
+  max-height: 70vh;
+  margin-bottom: 0;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+/* Tarjetas (se sobreescribe el estilo de botón de 98.css) */
+.galeria-grid button.dibujo-card,
+.galeria-grid button.dibujo-card:active {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px;
+  background: var(--box-inner);
+  border: 2px solid;
+  border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+  box-shadow: none;
+  text-shadow: none;
+  color: #000000;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.galeria-grid button.dibujo-card:hover {
+  background: #b8ecec;
+}
+
+.galeria-grid button.dibujo-card:focus-visible {
+  outline: 2px dashed var(--accent-link);
+}
+
+/* Marco */
+.marco {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* marcos cuadrados */
+  border: 2px solid;
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  background: var(--box-bg);
+}
+
+.marco.con-marco {
+  border: 0;
+  background: transparent;
+}
+
+.marco-dibujo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.con-marco .marco-dibujo {
+  top: var(--marco-grosor);
+  left: var(--marco-grosor);
+  width: calc(100% - 2 * var(--marco-grosor));
+  height: calc(100% - 2 * var(--marco-grosor));
+}
+
+.marco-encima {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marco-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #666666;
+}
+
+/* Ventana del dibujo expandido */
+.visor {
+  width: min(92vw, 520px);
+  max-height: 92vh;
+  margin: auto;
+}
+
+.visor::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.visor .marco {
+  width: min(100%, 60vh);
+  margin: 0 auto 8px auto;
+}
